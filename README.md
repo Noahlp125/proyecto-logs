@@ -21,6 +21,27 @@ sospechosas a partir de un umbral configurable.
 
    Por defecto, analiza el archivo auth.log en el mismo directorio.
 
+   ## Exportación a CSV
+   Además de mostrar el reporte en pantalla, el script genera automáticamente un archivo "reporte.csv" con los mismos resultados, lsto para abrir en Excel o Google Sheets.
+
+   El CSV incluye tres columnas:
+   | Columna | Descripción |
+   |---|---|
+   | IP | Dirección IP detectada en los logs |
+   | Intentos fallidos | Número total de intentos de acceso fallidos |
+   | Sospechoso | 'SI' si supera el umbral configurado,'NO' en caso contrario |
+
+   ### Ejemplo de reporte.csv
+
+    \\\
+    IP,Intentos fallidos,Sospechoso
+    192.168.1.50,3,SI
+    45.33.12.9,3,SI
+    \\\
+
+     Esto permite compartir el reporte con otros equipos (por ejemplo, IT o 
+     dirección) sin que necesiten acceso a la terminal ni conocimientos técnicos.
+
    ## Ejemplo de salida
 
    \\\
@@ -37,6 +58,6 @@ sospechosas a partir de un umbral configurable.
 
    ## Próximas mejoras
 
-   - [ ] Exportar el reporte a CSV
+   - [X] Exportar el reporte a CSV
    - [ ] Recibir el archivo de log como argumento por línea de comandos
    - [ ] Soporte para múltiples formatos de log (no solo SSH)
